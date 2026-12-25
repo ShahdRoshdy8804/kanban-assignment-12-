@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Board | Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link
+      rel="stylesheet"
+      href="./src/all.min.css"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <header class="top-navbar">
+      <div class="nav-inner">
+        <div class="brand">
+          <span class="brand-icon"><i class="fa-solid fa-table-columns"></i></span>
+          <span class="brand-name">Kanban</span>
+        </div>
+        <button id="openModalBtn" class="add-btn" type="button" aria-label="Create New Task">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="board-container">
+      <section class="column" data-status="todo">
+        <div class="column-header">
+          <div class="column-title-wrap">
+            <span class="col-icon col-icon-todo"><i class="fa-solid fa-clipboard-list"></i></span>
+            <div>
+              <h2 class="column-title">To Do</h2>
+              <p class="column-count" id="todoCount">0 tasks</p>
+            </div>
+          </div>
+        </div>
+        <div class="column-body" id="todoList"></div>
+      </section>
+
+      <section class="column" data-status="in-progress">
+        <div class="column-header">
+          <div class="column-title-wrap">
+            <span class="col-icon col-icon-progress"><i class="fa-solid fa-spinner"></i></span>
+            <div>
+              <h2 class="column-title">In Progress</h2>
+              <p class="column-count" id="progressCount">0 tasks</p>
+            </div>
+          </div>
+        </div>
+        <div class="column-body" id="progressList"></div>
+      </section>
+
+      <section class="column" data-status="completed">
+        <div class="column-header">
+          <div class="column-title-wrap">
+            <span class="col-icon col-icon-completed"><i class="fa-solid fa-circle-check"></i></span>
+            <div>
+              <h2 class="column-title">Completed</h2>
+              <p class="column-count" id="completedCount">0 tasks</p>
+            </div>
+          </div>
+        </div>
+        <div class="column-body" id="completedList"></div>
+      </section>
+    </main>
+
+    <footer class="board-footer">
+      Made with <span class="heart"><i class="fa-solid fa-heart"></i></span> by Route Academy
+    </footer>
+
+    <!-- Create / Edit Task Modal -->
+    <div id="taskModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modalTitle">Create New Task</h3>
+          <button id="closeModalBtn" class="close-btn" type="button" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="taskForm" novalidate>
+          <div class="form-group">
+            <label for="taskTitle">
+              <i class="fa-solid fa-heading"></i> Task Title <span class="req">*</span>
+            </label>
+            <input
+              id="taskTitle"
+              name="title"
+              type="text"
+              placeholder="What needs to be done?"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="taskPriority">
+                <i class="fa-solid fa-flag"></i> Priority
+              </label>
+              <select id="taskPriority" name="priority">
+                <option value="LOW">Low</option>
+                <option value="MEDIUM" selected>Medium</option>
+                <option value="HIGH">High</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="taskDueDate">
+                <i class="fa-regular fa-calendar"></i> Due Date
+              </label>
+              <input id="taskDueDate" name="dueDate" type="date" />
+              <small id="dueDateError" class="error-text hidden">Due date cannot be in the past</small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="taskDescription">
+              <i class="fa-solid fa-align-left"></i> Description
+            </label>
+            <textarea
+              id="taskDescription"
+              name="description"
+              rows="4"
+              maxlength="500"
+              placeholder="Add more details about this task..."
+            ></textarea>
+            <div class="char-counter"><span id="charCount">0</span>/500</div>
+          </div>
+
+          <div class="modal-actions">
+            <button id="cancelModalBtn" class="btn-secondary" type="button">Cancel</button>
+            <button id="submitTaskBtn" class="btn-primary" type="submit">+ Add Task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./dist/app.js"></script>
+  </body>
+</html>
